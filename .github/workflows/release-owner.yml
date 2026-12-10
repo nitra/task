@@ -2,7 +2,7 @@
 #
 # Реліз owner-застосунку (воркспейс owner/) — аналог release.yml для app.
 # Тег owner@X.Y.Z → GitHub-реліз "owner owner@X.Y.Z" + підписаний DMG +
-# updater-артефакти (owner має tauri-plugin-updater, useUpdater()).
+# updater-артефакти (owner має tauri-plugin-updater, useChangelogUpdater()).
 
 name: Release Owner
 
@@ -116,8 +116,9 @@ jobs:
           TAG="${GITHUB_REF_NAME}"
           CHANNEL="owner-latest"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p latest.json -D /tmp/updater-channel --clobber
+          APP_DIR=owner bunx tauri-app-release changelog json > /tmp/updater-channel/changelog.json
           if gh release view "$CHANNEL" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$CHANNEL" /tmp/updater-channel/latest.json --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$CHANNEL" /tmp/updater-channel/changelog.json /tmp/updater-channel/latest.json --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$CHANNEL" /tmp/updater-channel/latest.json --repo "$GITHUB_REPOSITORY" --title "$CHANNEL_TITLE" --notes "$CHANNEL_NOTES" --prerelease --target main
+            gh release create "$CHANNEL" /tmp/updater-channel/changelog.json /tmp/updater-channel/latest.json --repo "$GITHUB_REPOSITORY" --title "$CHANNEL_TITLE" --notes "$CHANNEL_NOTES" --prerelease --target main
           fi

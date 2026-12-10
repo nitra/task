@@ -662,6 +662,11 @@ fn watch_tasks_dirs(
     Ok(())
 }
 
+#[tauri::command]
+fn is_dev_build() -> bool {
+    cfg!(debug_assertions)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default()
@@ -669,6 +674,7 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
+            is_dev_build,
             scan_tasks,
             find_all_tasks_dirs,
             get_project_paths,

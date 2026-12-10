@@ -58,7 +58,7 @@
 </template>
 
 <script setup>
-import { useUpdater } from '@7n/tauri-components/vue'
+import { useChangelogUpdater } from '@7n/tauri-updater/vue'
 import CandorView from './components/CandorView.vue'
 import DecisionsQueue from './components/DecisionsQueue.vue'
 import KnowledgeView from './components/KnowledgeView.vue'
@@ -69,7 +69,7 @@ import WatcherView from './components/WatcherView.vue'
 import WhyThisWorks from './components/WhyThisWorks.vue'
 import { dispatch } from './tool/index.js'
 
-useUpdater()
+useChangelogUpdater({ changelogUrl: 'https://github.com/nitra/task/releases/download/delta-latest/changelog.json' })
 
 // Сім площин конституції (docs/specs/260809-delta-app.md, п.1): «Карта
 // мандатів» (M0, read-only, + M4 директорія display-імен), «Вирішую» (M1,

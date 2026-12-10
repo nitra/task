@@ -28,7 +28,8 @@
     "@tauri-apps/plugin-updater": "^2.10.1",
     "marked": "^18.0.6",
     "quasar": "^2.21.4",
-    "vue": "^3.5.40"
+    "vue": "^3.5.40",
+    "@7n/tauri-updater": "npm:@7n/tauri-components@0.18.1"
   },
   "devDependencies": {
     "@quasar/vite-plugin": "^1.12.0",

@@ -15,10 +15,10 @@
 </template>
 
 <script setup>
-import { useUpdater } from '@7n/tauri-components/vue'
+import { useChangelogUpdater } from '@7n/tauri-updater/vue'
 import OwnerScreen from './components/OwnerScreen.vue'
 
-useUpdater()
+useChangelogUpdater({ changelogUrl: 'https://github.com/nitra/task/releases/download/owner-latest/changelog.json' })
 </script>
 
 <style scoped>
