@@ -897,12 +897,12 @@ updater-артефакти на GitHub Releases.
    GitHub Release `delta delta@X.Y.Z` з DMG + `latest.json` + `.sig`, і пересуває службовий тег
    `delta-latest` на свіжий `latest.json`.
 
-### Автооновлення (`useUpdater()`)
+### Автооновлення (`useChangelogUpdater()`)
 
-`src/App.vue` викликає спільний хук `useUpdater()` з `@7n/tauri-components/vue` (без аргументів, без
+`src/App.vue` викликає спільний хук `useChangelogUpdater()` з `@7n/tauri-updater/vue` з URL історії змін (без
 локальної логіки — той самий код, що `owner`) — перевірка через 3с після старту, далі щогодини; знаходить
 оновлення → діалог → завантаження з прогресом → пропозиція `relaunch()`. No-op у dev-збірці
-(`import.meta.env.DEV`), тому `tauri.conf.dev.json` окремого вимкнення не потребує.
+(команда `is_dev_build`), тому `tauri.conf.dev.json` окремого вимкнення не потребує.
 
 `src-tauri/tauri.conf.json`:
 

@@ -17,10 +17,10 @@
 
 <script setup>
 import { getVersion } from '@tauri-apps/api/app'
-import { useUpdater } from '@7n/tauri-components/vue'
+import { useChangelogUpdater } from '@7n/tauri-updater/vue'
 import TaskGraph from './components/TaskGraph.vue'
 
-useUpdater()
+useChangelogUpdater({ changelogUrl: 'https://github.com/nitra/task/releases/download/app-latest/changelog.json' })
 
 const appVersion = ref('')
 

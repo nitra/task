@@ -191,9 +191,15 @@ fn write_knowledge(json: String) -> Result<(), String> {
     config::write_knowledge(json)
 }
 
+#[tauri::command]
+fn is_dev_build() -> bool {
+    cfg!(debug_assertions)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default().invoke_handler(tauri::generate_handler![
+    let builder = tauri::Builder::default().plugin(tauri_plugin_http::init()).invoke_handler(tauri::generate_handler![
+            is_dev_build,
         get_identity,
         set_identity,
         get_mandates_dir,
